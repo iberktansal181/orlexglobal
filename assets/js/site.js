@@ -245,6 +245,7 @@
       e.preventDefault();
       var v=function(n){var el=form.elements[n];return el?el.value.trim():''};
       if(!v('company')||!v('country')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){toast('Please add your company, email and country');return}
+      if(/@(orlexglobal\.com|orlex\.com\.tr)$/i.test(v('email'))){toast('Please enter your own email address so we can reply to you');var em=form.elements.email;if(em)em.focus();return}
       if(form.elements.botcheck&&form.elements.botcheck.checked)return;
       var codes=picked.length?picked.join(', '):'-';
       var body='Company: '+v('company')+'\nName: '+v('name')+'\nCountry / market: '+v('country')+'\nBusiness type: '+v('type')+'\nEmail: '+v('email')+'\n\nProducts of interest: '+codes+'\n\n'+v('message')+'\n';
